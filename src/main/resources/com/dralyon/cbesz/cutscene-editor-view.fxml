@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Cambiamos el Pane por AnchorPane -->
+
+<AnchorPane maxHeight="1920" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.dralyon.cbesz.SceneCutEditorController">
+    <children>
+
+        <!-- Envolvemos la lista en un VBox para poner una barra de botones arriba -->
+        <VBox AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="28.0" prefWidth="200.0">
+            <children>
+
+                <!-- Barra con los botones de gestión de escenas -->
+                <VBox spacing="5.0" style="-fx-background-color: #e0e0e0; -fx-padding: 5; -fx-border-color: #cccccc; -fx-border-width: 0 1 1 0;">
+                    <children>
+                        <!-- Fila 1: Subir y Bajar -->
+                        <AnchorPane>
+                            <children>
+                                <Button text="↑ Subir" onAction="#moveSceneUp" AnchorPane.leftAnchor="0.0" prefWidth="85.0" />
+                                <Button text="↓ Bajar" onAction="#moveSceneDown" AnchorPane.rightAnchor="0.0" prefWidth="85.0" />
+                            </children>
+                        </AnchorPane>
+
+                        <!-- Fila 2: Duplicar (Ocupa todo el ancho) -->
+                        <Button text="+ Duplicar Escena" onAction="#duplicateSelectedScene" maxWidth="1.7976931348623157E308" />
+                    </children>
+                </VBox>
+
+                <!-- Tu ListView original, adaptado para que rellene todo el espacio sobrante -->
+                <ListView fx:id="listCutscenes" VBox.vgrow="ALWAYS" />
+
+            </children>
+        </VBox>
+        <!-- TabPane anclado a la derecha, arriba, abajo y dejando 200px a la izquierda para el ListView -->
+        <TabPane tabClosingPolicy="UNAVAILABLE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="200.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <tabs>
+                <Tab text="Dialogues">
+                    <content>
+                        <!-- Envolvemos todo en un VBox para poner el botón arriba y el scroll abajo -->
+                        <VBox>
+                            <children>
+                                <!-- Barra superior para los botones de acción -->
+                                <AnchorPane style="-fx-padding: 10; -fx-background-color: #f4f4f4; -fx-border-color: #cccccc; -fx-border-width: 0 0 1 0;">
+                                    <children>
+                                        <Button text="+ Añadir Nuevo Diálogo" onAction="#addNewDialogue" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="5.0" AnchorPane.bottomAnchor="5.0" />
+                                    </children>
+                                </AnchorPane>
+
+                                <!-- Tu ScrollPane original, pero con VBox.vgrow="ALWAYS" para que ocupe todo el espacio restante -->
+                                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+                                    <content>
+                                        <VBox fx:id="subtitlesContainer" spacing="20.0" style="-fx-padding: 15;">
+                                        </VBox>
+                                    </content>
+                                </ScrollPane>
+                            </children>
+                        </VBox>
+                    </content>
+                </Tab>
+                <Tab text="Image">
+                    <content>
+                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+
+        <!-- Label anclado arriba a la izquierda -->
+        <Label fx:id="event_title_label" prefHeight="26.0" prefWidth="200.0" text="Event Title" AnchorPane.leftAnchor="4.0" AnchorPane.topAnchor="1.0" />
+      <Button fx:id="return_button" layoutX="142.0" layoutY="2.0" mnemonicParsing="false" onAction="#goBackToMain" text="Return" />
+
+    </children>
+</AnchorPane>
