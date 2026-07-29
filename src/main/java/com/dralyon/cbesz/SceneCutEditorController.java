@@ -22,6 +22,12 @@ public class SceneCutEditorController
     @FXML
     private VBox subtitlesContainer; // El nuevo contenedor
 
+    @FXML
+    private TextField pictureTextField; // Vinculado a la pestaña Image
+
+    private ObjectNode currentSceneNode = null; // Guarda toda la escena actual
+    private boolean isLoadingScene = false; // Evita que el listener salte solo por cambiar de escena
+
     // Controller Variables
     private MainController mainController;
     private Scene mainScene;
@@ -68,6 +74,26 @@ public class SceneCutEditorController
             }
         });
 
+        // NUEVO: Añadimos el listener para el TextField de la imagen
+        pictureTextField.textProperty().addListener((observable, oldValue, newValue) -> {
+            // Solo actualizamos el JSON si NO estamos en medio de un cambio de escena
+            if (!isLoadingScene && currentSceneNode != null) {
+                JsonNode picNode = currentSceneNode.path("picture");
+
+                // Si el nodo "picture" no existe (por si el JSON viene incompleto), lo creamos
+                if (picNode.isMissingNode() || !picNode.isObject()) {
+                    picNode = currentSceneNode.putObject("picture");
+                }
+
+                // --- MODIFICACIÓN: Comprobamos si el campo está vacío ---
+                // Si está vacío o solo tiene espacios, guardamos "None". Si no, guardamos lo que haya escrito.
+                String valorAGuardar = (newValue == null || newValue.trim().isEmpty()) ? "None" : newValue;
+
+                // Actualizamos la clave en memoria en tiempo real
+                ((ObjectNode) picNode).put("key", valorAGuardar);
+            }
+        });
+
         // 4. Seleccionamos el primer elemento por defecto en la UI (esto disparará el listener)
         // Sustituimos loadScene(0) directo por la selección en la lista para que quede marcado visualmente.
         if (!listCutscenes.getItems().isEmpty()) {
@@ -76,8 +102,18 @@ public class SceneCutEditorController
     }
 
     public void loadScene(int esceneIndex) {
-        selectedCESubtitlesNode = cutScenesNode.get(esceneIndex).path("subtitles");
+        isLoadingScene = true; // Bloqueamos el listener de la imagen temporalmente
 
+        // Guardamos la referencia de la escena completa
+        currentSceneNode = (ObjectNode) cutScenesNode.get(esceneIndex);
+        selectedCESubtitlesNode = currentSceneNode.path("subtitles");
+
+        // --- GESTIÓN DE LA IMAGEN ---
+        // Extraemos la key de la imagen de esta escena y la ponemos en el TextField
+        String pictureKey = currentSceneNode.path("picture").path("key").asText("None");
+        pictureTextField.setText(pictureKey);
+
+        // --- GESTIÓN DE LOS SUBTÍTULOS ---
         // 1. Limpiamos el contenedor visual por si había subtítulos de otra escena
         subtitlesContainer.getChildren().clear();
 
@@ -95,6 +131,8 @@ public class SceneCutEditorController
                 subtitlesContainer.getChildren().add(bloqueUI);
             }
         }
+
+        isLoadingScene = false; // Desbloqueamos el listener de la imagen
     }
 
     // Este método construye la UI usando código Java
@@ -104,13 +142,13 @@ public class SceneCutEditorController
         grid.setHgap(15);
 
         grid.setStyle(
-                "-fx-background-color: #ffffff; " +
-                        "-fx-border-color: #cccccc; " +
+                "-fx-background-color: #323232; " +    // Fondo gris oscuro
+                        "-fx-border-color: #4b4d4e; " +        // Borde sutil
                         "-fx-border-width: 1px; " +
-                        "-fx-border-radius: 5px; " +
-                        "-fx-background-radius: 5px; " +
+                        "-fx-border-radius: 8px; " +
+                        "-fx-background-radius: 8px; " +
                         "-fx-padding: 15px; " +
-                        "-fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);"
+                        "-fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 5, 0, 0, 2);" // Sombra un poco más intensa para dar relieve
         );
 
         grid.setMaxWidth(Double.MAX_VALUE);
@@ -458,6 +496,50 @@ public class SceneCutEditorController
             } catch (Exception e) {
                 e.printStackTrace();
                 System.err.println("Error al procesar el template de la nueva escena.");
+            }
+        }
+    }
+
+    @FXML
+    public void deleteSelectedScene(javafx.event.ActionEvent event) {
+        int selectedIndex = listCutscenes.getSelectionModel().getSelectedIndex();
+
+        // 1. Comprobamos que hay una selección válida y el array existe
+        if (selectedIndex >= 0 && cutScenesNode != null && cutScenesNode.isArray()) {
+            ArrayNode scenesArray = (ArrayNode) cutScenesNode;
+
+            // 2. CONDICIÓN: Bloquear si es la única escena que queda
+            if (scenesArray.size() <= 1) {
+                Alert alerta = new Alert(Alert.AlertType.WARNING);
+                alerta.setTitle("Acción no permitida");
+                alerta.setHeaderText("No se puede eliminar la escena");
+                alerta.setContentText("Debe quedar al menos una escena en la lista.");
+                alerta.showAndWait();
+                return; // Cortamos la ejecución aquí
+            }
+
+            // 3. Mostrar ventana de confirmación
+            Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+            confirmacion.setTitle("Confirmar eliminación");
+            confirmacion.setHeaderText("Vas a eliminar la Escena " + (selectedIndex + 1));
+            confirmacion.setContentText("¿Estás seguro? Se borrarán todos sus diálogos y configuración y no se puede deshacer.");
+
+            java.util.Optional<ButtonType> resultado = confirmacion.showAndWait();
+
+            // 4. Si el usuario pulsa Aceptar
+            if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
+                // Borrar del JSON en memoria
+                scenesArray.remove(selectedIndex);
+
+                // Reconstruir la lista visual para arreglar la numeración (1, 2, 3...)
+                listCutscenes.getItems().clear();
+                for (int i = 0; i < scenesArray.size(); i++) {
+                    listCutscenes.getItems().add("Scene " + (i + 1));
+                }
+
+                // Seleccionar una escena nueva automáticamente (la anterior, o la primera si borramos la 1)
+                int newSelectionIndex = (selectedIndex > 0) ? selectedIndex - 1 : 0;
+                listCutscenes.getSelectionModel().select(newSelectionIndex);
             }
         }
     }

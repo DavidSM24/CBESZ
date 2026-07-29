@@ -12,7 +12,11 @@ public class MainApplication extends Application {
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(MainApplication.class.getResource("hello-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 1275, 695);
-        stage.setTitle("CBESZ");
+        // --- NUEVO: CARGAR EL CSS GLOBALMENTE ---
+        String css = getClass().getResource("dark-theme.css").toExternalForm();
+        scene.getStylesheets().add(css);
+
+        stage.setTitle("Cutscene Editor");
         stage.setScene(scene);
         stage.show();
     }

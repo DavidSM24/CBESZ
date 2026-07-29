@@ -1,0 +1,63 @@
+/* dark-theme.css */
+
+.root {
+    -fx-base: #2b2b2b;                  /* Color base para botones y controles */
+    -fx-background: #2b2b2b;            /* Color de fondo principal */
+    -fx-control-inner-background: #323232; /* Fondo de TextAreas, TextFields y ListViews */
+    -fx-control-inner-background-alt: #383838; /* Filas alternas en listas */
+    -fx-text-background-color: #a9b7c6; /* Color del texto dentro de inputs */
+    -fx-text-fill: #a9b7c6;             /* Color del texto general */
+    -fx-accent: #3f51b5;                /* Color de selección (azul) */
+    -fx-focus-color: #3f51b5;           /* Borde azul al hacer clic en un campo */
+}
+
+/* Forzar que las etiquetas normales hereden el color claro */
+.label {
+    -fx-text-fill: #a9b7c6;
+}
+
+/* Darle un toque más integrado a los ScrollPanes y TabPanes */
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: #3c3f41;
+}
+.tab {
+    -fx-background-color: #4b4d4e;
+}
+.tab:selected {
+    -fx-background-color: #2b2b2b;
+}
+
+.scroll-pane {
+    -fx-background-color: transparent;
+}
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* Arreglar el color de fondo de las celdas de la lista */
+.list-cell {
+    -fx-background-color: #2b2b2b;
+    -fx-text-fill: #a9b7c6;
+}
+
+/* Color cuando la celda está vacía (para que no salga blanco el espacio sobrante abajo) */
+.list-cell:empty {
+    -fx-background-color: #2b2b2b;
+}
+
+/* Color cuando seleccionas una escena (Azul oscuro para que se vea bien) */
+.list-cell:selected {
+    -fx-background-color: #3f51b5;
+    -fx-text-fill: #ffffff;
+}
+
+/* Forzar que la selección sea SIEMPRE visible, aunque no tenga el foco */
+.text-input {
+    -fx-highlight-fill: #3f51b5;        /* Azul oscuro para el fondo de la selección */
+    -fx-highlight-text-fill: #ffffff;   /* Texto blanco puro para asegurar la lectura */
+}
+
+/* Hacer que la selección brille un poco más claro cuando SÍ pinchas dentro del texto */
+.text-input:focused {
+    -fx-highlight-fill: #5c6bc0;        /* Un azul más claro para indicar el foco directo */
+}

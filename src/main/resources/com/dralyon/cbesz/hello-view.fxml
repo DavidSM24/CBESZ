@@ -11,21 +11,33 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.RowConstraints?>
 
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.control.ScrollPane?>
 <TabPane prefHeight="1080.0" prefWidth="1920.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.dralyon.cbesz.MainController">
   <tabs>
-    <Tab text="Json Info">
-      <content>
-        <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0">
-               <children>
-                  <TextArea id="jsonContent" fx:id="jsonTextAreaContent" layoutX="12.0" layoutY="52.0" prefHeight="989.0" prefWidth="1894.0" AnchorPane.bottomAnchor="9.0" AnchorPane.leftAnchor="12.0" AnchorPane.rightAnchor="14.0" AnchorPane.topAnchor="52.0" />
-                  <Button id="loadButton" layoutX="445.0" layoutY="14.0" mnemonicParsing="false" onAction="#loadJson" text="Load" />
-                  <Button id="saveButton" layoutX="491.0" layoutY="14.0" mnemonicParsing="false" text="Save" />
-                  <Label layoutX="14.0" layoutY="17.0" text="JSON File Loaded :" />
-                  <TextField id="jsonPath" fx:id="jsonPath" layoutX="120.0" layoutY="13.0" prefHeight="23.0" prefWidth="317.0" />
-                  <Button layoutX="536.0" layoutY="14.0" mnemonicParsing="false" text="Reset" />
-               </children></AnchorPane>
-      </content>
-    </Tab>
+      <Tab text="Json Info">
+          <content>
+              <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0">
+                  <children>
+                      <!-- Fila 1: Carga de archivo original -->
+                      <Label layoutX="14.0" layoutY="17.0" text="JSON File Loaded :" />
+                      <TextField id="jsonPath" fx:id="jsonPath" layoutX="120.0" layoutY="13.0" prefHeight="23.0" prefWidth="317.0" />
+                      <Button id="loadButton" layoutX="445.0" layoutY="14.0" mnemonicParsing="false" onAction="#loadJson" text="Load" />
+                      <Button id="saveButton" layoutX="491.0" layoutY="14.0" mnemonicParsing="false" onAction="#saveJson" text="Save" />
+                      <Button id="resetButton" layoutX="536.0" layoutY="14.0" mnemonicParsing="false" onAction="#resetJson" text="Discard Manual Changes" />
+
+                      <!-- Fila 2: NUEVA BARRA DE BÚSQUEDA -->
+                      <Label layoutX="14.0" layoutY="50.0" text="Search :" />
+                      <TextField fx:id="searchField" layoutX="120.0" layoutY="46.0" prefHeight="23.0" prefWidth="200.0" promptText="Find in JSON..." />
+                      <Button layoutX="325.0" layoutY="46.0" mnemonicParsing="false" onAction="#searchPrev" text="↑" />
+                      <Button layoutX="355.0" layoutY="46.0" mnemonicParsing="false" onAction="#searchNext" text="↓" />
+                      <Label fx:id="searchCountLabel" layoutX="395.0" layoutY="50.0" text="0 of 0" textFill="#888888" />
+
+                      <!-- TextArea (Bajado un poco el topAnchor de 52 a 85 para que quepa la búsqueda) -->
+                      <TextArea id="jsonContent" fx:id="jsonTextAreaContent" layoutX="12.0" layoutY="85.0" prefHeight="989.0" prefWidth="1894.0" AnchorPane.bottomAnchor="9.0" AnchorPane.leftAnchor="12.0" AnchorPane.rightAnchor="14.0" AnchorPane.topAnchor="85.0" />
+                  </children></AnchorPane>
+          </content>
+      </Tab>
     <Tab text="Opening">
       <content>
         <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
@@ -60,5 +72,47 @@
                </children></AnchorPane>
       </content>
     </Tab>
+      <Tab text="Table 1">
+          <content>
+              <AnchorPane>
+                  <children>
+                      <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                          <content>
+                              <!-- Aquí va el FlowPane que se llenará con columnas -->
+                              <FlowPane fx:id="containerTable1" hgap="20.0" vgap="20.0" style="-fx-padding: 20;" />
+                          </content>
+                      </ScrollPane>
+                  </children>
+              </AnchorPane>
+          </content>
+      </Tab>
+      <Tab text="Table 2">
+          <content>
+              <AnchorPane>
+                  <children>
+                      <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                          <content>
+                              <!-- Aquí va el FlowPane que se llenará con columnas -->
+                              <FlowPane fx:id="containerTable2" hgap="20.0" vgap="20.0" style="-fx-padding: 20;" />
+                          </content>
+                      </ScrollPane>
+                  </children>
+              </AnchorPane>
+          </content>
+      </Tab>
+      <Tab text="Table 3">
+          <content>
+              <AnchorPane>
+                  <children>
+                      <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                          <content>
+                              <!-- Aquí va el FlowPane que se llenará con columnas -->
+                              <FlowPane fx:id="containerTable3" hgap="20.0" vgap="20.0" style="-fx-padding: 20;" />
+                          </content>
+                      </ScrollPane>
+                  </children>
+              </AnchorPane>
+          </content>
+      </Tab>
   </tabs>
 </TabPane>
